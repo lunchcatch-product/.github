@@ -7,6 +7,12 @@ org 공통 설정 레포. 여기 둔 파일은 자기 파일이 없는 모든 �
 
 특정 레포만 다르게 쓰려면 그 레포에 같은 경로로 파일을 두면 그쪽이 우선한다.
 
+## 상속이 아니라 호출해서 쓰는 것
+
+- `.github/workflows/slack-review-notify.yml` — 리뷰어로 등록된 사람을 Slack 에서 멘션하는 재사용 워크플로우
+
+이것도 상속되지 않는다. 쓰는 저장소가 `uses: lunchcatch-product/.github/.github/workflows/slack-review-notify.yml@main` 으로 부른다. 보내는 코드를 여기 한 벌만 두려는 것이다. 채널은 저장소마다 다른 시크릿 `SLACK_WEBHOOK_ACTIVITY` 의 값으로 나뉜다.
+
 ## 상속이 아니라 체크아웃해서 쓰는 것
 
 - `.github/llm-verify/gen_items.py` — 가이드 문서에서 점검 항목 레지스트리(`items.yml`)를 만드는 생성기
